@@ -5,6 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MOVA - Central de Suporte</title>
 <meta name="description" content="Precisa de ajuda com sua Landing Page MOVA? Encontre respostas rápidas ou abra um chamado direto com nosso time.">
+<!-- Meta Pixel Code - MOVA -->
+<script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/pt_BR/fbevents.js');
+
+  fbq('init', '8215141951904031');
+  fbq('track', 'PageView');
+</script>
+<noscript>
+  <img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=8215141951904031&ev=PageView&noscript=1"/>
+</noscript>
+<!-- End Meta Pixel Code -->
 <link rel="icon" type="image/png" href="../img/Design_sem_nome-removebg-preview.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -460,6 +479,11 @@ function waLink(message){
 const genericMsg = "Olá! Preciso de suporte com minha Landing Page MOVA.";
 document.getElementById("floatWaBtn").href = waLink(genericMsg);
 document.getElementById("footerWaLink").href = waLink(genericMsg);
+["floatWaBtn","footerWaLink"].forEach(id=>{
+  document.getElementById(id).addEventListener("click", ()=>{
+    if(window.fbq) fbq('track', 'Contact', { content_name: 'Clique WhatsApp Suporte MOVA' });
+  });
+});
  
 /* ---------- MOBILE MENU ---------- */
 const hamburgerBtn = document.getElementById("hamburgerBtn");
